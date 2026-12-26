@@ -8,9 +8,11 @@
   programs.claude-code = {
     enable = true;
     package = llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
-    settings.statusLine = {
-      type = "command";
-      command = "${lib.escapeShellArg "${config.home.profileDirectory}/bin/ai-quota"} claude-statusline";
+    settings = lib.optionalAttrs (config.programs.jiyu.claude.statusLineCommand != null) {
+      statusLine = {
+        type = "command";
+        command = config.programs.jiyu.claude.statusLineCommand;
+      };
     };
   };
 

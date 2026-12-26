@@ -1,0 +1,13 @@
+[files]
+extend-exclude = [
+  "shared/skills/**",
+]
+
+[default.extend-identifiers]
+canva = "canva"
+certifi = "certifi"
+daita = "daita"
+imput = "imput"
+
+[default.extend-words]
+Sur = "Sur"

@@ -22,7 +22,7 @@
     version = "1.0.0";
     src = ./connectors;
     npmDeps = pkgs.importNpmLock {npmRoot = ./connectors;};
-    npmConfigHook = pkgs.importNpmLock.npmConfigHook;
+    inherit (pkgs.importNpmLock) npmConfigHook;
     npmFlags = ["--ignore-scripts"];
     dontNpmBuild = true;
     installPhase = ''

@@ -12,9 +12,8 @@ The self-hosted Selfsync service in `hosts/shupi/services/selfsync/` and its Obs
 replication separately; they are not an agent transport. Recheck native file permissions and
 readback when the vault location or OpenCode version changes.
 
-The community Actual Budget MCP connector is pinned in
-`modules/home-manager/core/shared/assistant/connectors/package.json` and its integrity-locked
-dependency file:
+The community Actual Budget MCP connector is pinned in `shared/assistant/connectors/package.json`
+and its integrity-locked dependency file:
 
 - [Actual MCP Server 0.25.1](https://github.com/agigante80/actual-mcp-server): local stdio
   transport, official `@actual-app/api`, server-enforced read-only mode and selected toolsets. The

@@ -1,5 +1,5 @@
 {
-  hostname,
+  config,
   llm-agents,
   pkgs,
   ...
@@ -8,7 +8,7 @@
   browse = pkgs.callPackage ./browse.nix {};
   firecrawl = pkgs.callPackage ./firecrawl/package.nix {};
   withBrowse = pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform browse;
-  withFirecrawl = hostname == "shu" && pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform firecrawl;
+  withFirecrawl = config.programs.jiyu.firecrawl.enable && pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform firecrawl;
   servers =
     pkgs.lib.optionalAttrs withBrowse {
       browse = {

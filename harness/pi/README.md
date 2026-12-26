@@ -23,10 +23,10 @@ in `/login` (the `openai` provider, not legacy OpenAI Codex). Tokens stay in Pi'
 | Planning and design in `jiyu` or `sudo-jiyu`             | Astra drafts; Opus critiques              |
 | Escalation in `jiyu` or `sudo-jiyu`                      | GPT-6.2 Astra → GPT-6 Astra               |
 
-[`core/shared/models.json`](../../shared/models.json) defines the preferred model order and also
-feeds OpenCode and Lazygit. If Pi only lists the older Sol or Astra, run `pi update --models` and
-restart Pi to refresh the catalog. Auto skips models missing from the local catalog or lacking
-configured credentials; it doesn't buy access or change providers when a request fails.
+[`shared/models.json`](../../shared/models.json) defines the preferred model order and also feeds
+OpenCode and Lazygit. If Pi only lists the older Sol or Astra, run `pi update --models` and restart
+Pi to refresh the catalog. Auto skips models missing from the local catalog or lacking configured
+credentials; it doesn't buy access or change providers when a request fails.
 
 Auto uses the role or the first request it recognizes in a user turn, even after a sentence of
 context. It doesn't make a separate classifier call. For example, ask “Audit this module for
@@ -89,7 +89,7 @@ no longer need them. OpenCode's `/swarm` still uses the shared skill.
 
 ## Shared configuration
 
-[`core/shared`](../../shared) owns role prompts, command templates, guidance, skills, the Obsidian
+[`shared`](../../shared) owns role prompts, command templates, guidance, skills, the Obsidian
 implementation, assistant connectors and the role policy. OpenCode merges that policy into its local
 configuration; Pi translates the same ordered permission rules and tool names. Shared skills are
 available as `/skill:name`.

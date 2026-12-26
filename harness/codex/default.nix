@@ -7,7 +7,7 @@
   shared = ../../shared;
   inherit (pkgs) lib;
   toml = pkgs.formats.toml {};
-  codex = llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex;
+  inherit (llm-agents.packages.${pkgs.stdenv.hostPlatform.system}) codex;
   launcher = pkgs.writeShellApplication {
     name = "codex";
     text = ''

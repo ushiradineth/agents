@@ -1,0 +1,10 @@
+flake.lock
+node_modules
+result
+shared/skills/humanizer/SKILL.md
+shared/skills/kumo-design/SKILL.md
+shared/skills/security-audit/**
+shared/skills/design-taste-frontend/**
+!shared/skills/design-taste-frontend/UPSTREAM.md
+shared/skills/unslop-ui/**
+!shared/skills/unslop-ui/UPSTREAM.md

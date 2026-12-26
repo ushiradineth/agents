@@ -1,3 +1,9 @@
-{mylib, ...}: {
-  imports = mylib.scanPaths ./.;
+{
+  imports = [
+    ./agent-reach
+    ./claude
+    ./codex
+    ./opencode
+    ./pi
+  ];
 }

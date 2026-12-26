@@ -1,8 +1,8 @@
 # OpenCode with Seojiyu
 
-The repository keeps OpenCode's runtime configuration under `core/harness/opencode` and shared
-guidance, skills, tools, and permission policy under `core/shared`. Home Manager installs them at
-the usual `~/.config/opencode` paths.
+The repository keeps OpenCode's runtime configuration under `harness/opencode` and shared guidance,
+skills, tools, and permission policy under `shared`. Home Manager installs them at the usual
+`~/.config/opencode` paths.
 
 Use OpenCode normally. The `jiyu` primary agent applies `jiyu-mode` to substantive work. Describe
 the goal and a checkable result. Design, implementation and verification stay in the same session.
@@ -173,10 +173,9 @@ replication through Obsidian; a successful file edit proves local persistence, n
 another device. No extra MCP connector or Selfsync server credentials are needed.
 
 The Actual Budget connector and its transitive dependencies are integrity-locked under
-`modules/home-manager/core/shared/assistant/connectors/` and packaged with Node 24. It runs locally
-over stdio; no public MCP service or runtime package download is needed. The assistant reads only
-the service needed for the current request. Local connector reads still send tool results to the
-configured model.
+`shared/assistant/connectors/` and packaged with Node 24. It runs locally over stdio; no public MCP
+service or runtime package download is needed. The assistant reads only the service needed for the
+current request. Local connector reads still send tool results to the configured model.
 
 Actual Budget, Documents, and Google do not connect at OpenCode startup. Before using one, open
 `/mcps` and connect just that server. Browse still connects automatically.
@@ -208,7 +207,7 @@ transactions for setup.
 Changing `hosts/shupi/services/actualbudget.nix`, Google deployment or connector code remains
 engineering work in `jiyu`, with the normal repository checks and deployment boundaries.
 
-Model defaults come from `core/shared/models.json`. OpenCode pins `general` to the coding model,
+Model defaults come from `shared/models.json`. OpenCode pins `general` to the coding model,
 `explore` and titles to the light model, and `reviewer` to the OpenAI escalation model. These are
 static assignments, not Pi's ordered fallback router. Two reviewers using the same model aren't a
 multi-model panel. Native OpenCode skill, subagent, todo and file tools replace Cursor-specific
