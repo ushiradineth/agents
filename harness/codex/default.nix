@@ -97,7 +97,7 @@
   profile = toml.generate "codex-jiyu.config.toml" {
     developer_instructions = guidance;
     agents.max_depth = 1;
-    features.multi_agent = true;
+    features.multi_agent_v2 = true;
     features.code_mode = true;
     suppress_unstable_features_warning = true;
     hooks = {
