@@ -3,7 +3,8 @@
 1. Ground the affected behavior with `how`. Identify the consumer, acceptance check and existing
    behavior that must remain.
 2. Name the data shape and canonical owner. Use `architect` for consequential design choices, and a
-   small prototype for an observable uncertainty.
+   small prototype for an observable uncertainty. Then apply the build-now or plan-first gate in
+   `jiyu-mode`.
 3. Implement and verify coherent units. Use `tdd` for meaningful new behavior where the existing
    test path is cheap. Keep coupled changes under one owner; delegate independent slices only when
    doing so saves time or adds useful independence.

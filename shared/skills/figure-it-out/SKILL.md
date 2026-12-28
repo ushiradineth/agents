@@ -14,8 +14,9 @@ reason to preserve compatibility phases or ask for design approval again.
 
 Design a short phase list, riskiest unknown first. Establish the baseline and a way to verify before
 large edits. Use `architect` for unsettled ownership or interfaces and prototypes for empirical
-questions. Reuse a settled design. Present the phase list, then execute without waiting unless an
-approval gate was requested.
+questions. Reuse a settled design. Apply the build-now or plan-first gate in `jiyu-mode`: when it
+calls for a plan, present the phases in its plan format and wait. Otherwise present the phase list
+and execute. An unattended run settles this before it starts.
 
 Each coherent unit is a hypothesis: change, verify the real artifact, keep what advances the goal,
 and remove unsuccessful experiments without discarding unrelated work. Use `swarm` only for

@@ -54,6 +54,38 @@ configuration or integration code uses its normal coding playbook.
 
 For a named principle, read [the principle reference](references/principles.md) as needed.
 
+## Build now or plan first
+
+Decide after grounding the task and before editing. Judge consequence, not file count.
+
+**Build now** when one approach is clearly right and the work is easy to undo. This is the default,
+including for multi-step work. State the finish condition in a line and continue.
+
+**Plan first** when any of these holds:
+
+- The work changes production, shared state or data, or is hard to undo.
+- It changes several systems or a public contract that others depend on.
+- Reasonable approaches would give the user different results.
+- The user asked for a plan.
+
+Do not plan first when the user already settled the approach and authorized the work, or told you to
+proceed without stopping. A named, routine operation such as "deploy this" is already authorized.
+
+Investigate read-only until open questions are only the user's to answer. Then send the plan, stop
+and wait. Start the reply with the heading `## Plan` and use these parts:
+
+1. **Done when:** the observable result.
+2. **Scope** and **Not included**.
+3. **Steps:** in dependency order, each with its main files or systems.
+4. **Checks:** how each result will be proved.
+5. **Risk and undo:** only for work that is hard to reverse.
+6. `## Needs you`: open decisions with IDs. Always include approval of the plan as one of them.
+
+The user's agreement makes the plan the contract and authorizes its listed steps. Build it through
+to the checks without asking again. If evidence changes the result, scope or risk, stop and ask
+about that change under a new ID. Smaller deviations go in the final reply. Finish by reporting
+against **Done when**.
+
 ## Working principles
 
 - Trace the current behavior before a nontrivial edit. Use `how` at the needed depth and `why` when
@@ -101,9 +133,10 @@ do not launch workers. Read their actual artifacts, integrate and verify.
 ## Authority and finish
 
 The request authorizes the work it asks for. It does not authorize unrelated messages, commits,
-pushes, merges, deployments or access changes. Follow the repository's concrete boundaries. Do not
-manufacture approval checkpoints for reversible implementation.
+pushes, merges, deployments or access changes. Follow the repository's concrete boundaries. Outside
+the plan gate, do not manufacture approval checkpoints for reversible implementation.
 
-Finish at the requested result. Explain what changed for its consumer, why this approach, the checks
-and their outcomes, and any remaining prerequisite. Do not automatically open a PR or add
-unrequested work. Keep a decision trail only when continuity or an unattended run needs it.
+Finish at the requested result, in the reply format from the agent contract. Explain what changed
+for its consumer, why this approach, the checks and their outcomes, and any remaining prerequisite.
+Do not automatically open a PR or add unrequested work. Keep a decision trail only when continuity
+or an unattended run needs it.

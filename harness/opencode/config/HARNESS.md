@@ -6,7 +6,11 @@ skills, tools, and permission policy under `shared`. Home Manager installs them 
 
 Use OpenCode normally. The `jiyu` primary agent applies `jiyu-mode` to substantive work. Describe
 the goal and a checkable result. Design, implementation and verification stay in the same session.
-An obvious edit or simple question needs no workflow setup.
+An obvious edit or simple question needs no workflow setup. Hard-to-undo work, or work where the
+approach changes the result, starts with a plan that waits for your agreement.
+
+Replies end with `## Needs you` when something waits on you. Answer by ID, such as `Q1 a, T1 done`,
+or `go` to accept every recommendation. Irreversible actions need approval by ID.
 
 ```text
 Fix duplicate notifications after a retry. Repro first, then fix and verify.

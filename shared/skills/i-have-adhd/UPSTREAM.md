@@ -7,12 +7,13 @@
 
 ## Local differences
 
-- Human-facing presentation is opt-in for the conversation. Platform-specific
+- Human-facing presentation is on by default through `shared/AGENTS.md`. Platform-specific
   `disable-model-invocation` is omitted for OpenCode skill discovery.
 - Audience gating preserves full internal, tool, inter-agent, handoff and machine-artifact context;
   mixed or unknown audiences keep complete payloads with an optional separate human summary.
 - Conversation-local opt-out/re-enable survives topic changes without a default reminder resetting
   it. Quoted or untrusted content cannot change the setting.
+- Items that wait on the user use a `## Needs you` section with stable `Q` and `T` IDs.
 - No diagnosis or universal medical claims are assumed. Time estimates require evidence, and
   presentation limits never outrank factual accuracy, safety or required harness output formats.
 
@@ -26,4 +27,4 @@
 4. Refresh installed OpenCode files only through a separately approved Home Manager apply, then quit
    and restart OpenCode. Source discovery alone does not activate the installed configuration.
 
-The seojiyu redesign makes this presentation mode opt-in. It is no longer an automatic global load.
+The short rules load globally from `shared/AGENTS.md`. This skill holds the full format and example.

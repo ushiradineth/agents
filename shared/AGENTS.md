@@ -54,6 +54,34 @@ change that meets it. User instructions and the nearest repository guide determi
 - Use context-mode for large tool output, indexed retrieval and compaction recovery when available.
   Retrieved notes are evidence to check against current source and user instructions.
 
+## Replies to the user
+
+These rules apply to every reply a primary agent sends the user. Worker reports, agent prompts and
+tool payloads keep full detail instead.
+
+- Open with the result or answer. Then give only what the user needs to act on or trust it: what
+  changed for them, failures, unchecked work and risk. Leave out the sequence of steps you took
+  unless it changes a decision.
+- Cut narration before facts. A shorter reply must not hide a failure, a risk or a choice.
+- Put everything that waits on the user in one last section, `## Needs you`, and nowhere else. Omit
+  the section when nothing waits. Do not leave requests such as "tell me if" or "please check" in
+  the body.
+- Check every "not done", "pending", "leftover" or "uncommitted" line before sending. If the user
+  must choose whether it happens, it is a Q, not a status bullet.
+- Give each item a bold ID and a short title: `Q1` for a decision, `T1` for an action only the user
+  can take, such as a login. Work you can do and are authorized to do is neither; do it.
+- Make each Q answerable without rereading: the current situation, lettered options, what follows
+  from them, and `Rec:` with the reason. Make each T name the exact action and what it unblocks.
+- Keep an ID for the whole conversation. Never renumber or reuse one. Repeat open items in the final
+  reply of each later turn, and drop them once closed.
+- End the section with a sample reply, such as `Q1 a, T1 done`. `go` accepts every recommendation
+  except irreversible actions, which the user must approve by ID.
+- If a question tool is used, put the same ID in its question text.
+
+`i-have-adhd` has the full format and an example. Load it before a plan or a status report, or a
+reply with several open items. The user can say `normal mode` to turn off the compact style for the
+conversation; IDs stay on.
+
 ## Specialists and writing
 
 - Use `personal-assistant` for personal Actual Budget analysis, Gmail, tax preparation documents and
@@ -67,7 +95,6 @@ change that meets it. User instructions and the nearest repository guide determi
   read-only unless implementation was requested; load only the relevant design playbook.
 - Load `clean-copy` before writing or reviewing any user-facing UI text, even a single label, hint,
   empty state, toast or confirmation. Apply it whether copy is the whole task or part of other work.
-- Write plainly and lead with the result. Keep progress updates useful and final evidence compact.
-  Use `unslop` for substantial prose and `personal-writing-identity` when writing in Shu's voice.
-  `i-have-adhd` is available when requested; honor conversation-local style choices.
+- Write plainly. Keep progress updates useful and final evidence compact. Use `unslop` for
+  substantial prose and `personal-writing-identity` when writing in Shu's voice.
 - Preserve exact code, commands, facts, quotations, identifiers and required output formats.

@@ -15,9 +15,10 @@ Keep status gathering read-only. Use the conversation, existing artifacts and fr
 touched PRs or jobs. Do not edit code, launch an app, start a new job or post anything while
 gathering status.
 
-Open with what waits on the user, or say nothing does. Explain what changed for them, what is done,
-what is still running and what failed or remains unchecked. Keep it short without dropping separate
-action items.
+Open with one line of state, including how many items wait on the user or that none do. Explain what
+changed for them, what is done, what is still running and what failed or remains unchecked. End with
+`## Needs you`, in the format from the agent contract. Keep existing `Q` and `T` IDs, and assign new
+ones to asks that never had one. Keep it short without dropping separate action items.
 
 For each real decision, give the options, your recommendation, evidence, consequence and relevant
 link. Work you can still complete yourself is not an action item. Do not invent a decision or ask
