@@ -915,8 +915,7 @@ export function createTerminalContext(options: ContextOptions = {}) {
         ["working", "needs_input"].includes(root.status)
       ) {
         updateRoot(token, sessionID, { status: action === "error" ? "error" : "done", pending: [] })
-        const event = await context.capture({ owner: token, sessionID, event: action })
-        if (process.platform === "darwin") await context.notify(event)
+        await context.capture({ owner: token, sessionID, event: action })
       } else if (action === "question" || action === "permission") {
         if (harness === "Codex" && !["working", "needs_input"].includes(root.status)) return
         if (root.pending.includes(requestID)) return
@@ -926,12 +925,11 @@ export function createTerminalContext(options: ContextOptions = {}) {
           pending: [...root.pending, requestID],
         })
         if (root.status === "needs_input") return
-        const event = await context.capture({
+        await context.capture({
           owner: token,
           sessionID,
           event: action === "permission" ? "permission" : "question",
         })
-        if (process.platform === "darwin") await context.notify(event)
       }
     },
     release,
@@ -1025,45 +1023,6 @@ export function createTerminalContext(options: ContextOptions = {}) {
       if (surface) run("/usr/bin/osascript", ["-l", "JavaScript", "-e", GHOSTTY_FOCUS, surface])
       ack(token)
       return { pane: record.pane, client: client.name, surface }
-    },
-    async notify(token: string) {
-      const record = read("event", token)
-      validate(record)
-      try {
-        const native = decodeGhostty(
-          JSON.parse(run("/usr/bin/osascript", ["-l", "JavaScript", "-e", GHOSTTY_QUERY]))
-        )
-        const serverPID = tmuxAt(record.socket, "display-message", "-p", "#{pid}")
-        if (
-          native.frontmost &&
-          clients(record.socket).some(
-            (client) =>
-              client.activePane === record.pane &&
-              native.surfaces.some(
-                (surface) =>
-                  surface.id === native.focused &&
-                  surface.title.endsWith(`[tmux:${serverPID}:${client.pid}]`)
-              )
-          )
-        )
-          return
-      } catch {
-        /* Unknown focus must not hide attention. */
-      }
-      const callback = env.OPENCODE_TERMINAL_HELPER
-      if (!callback || !isAbsolute(callback) || !/^[a-zA-Z0-9_./-]+$/.test(callback))
-        throw new Error("Absolute callback helper is required")
-      const notifier = env.OPENCODE_TERMINAL_NOTIFIER || "terminal-notifier"
-      run(notifier, [
-        "-title",
-        `${record.harness || "OpenCode"} (${record.project || "terminal"}): ${record.title || "Attention"}`,
-        "-message",
-        `${record.harness || "OpenCode"}: ${record.message || record.event}`,
-        "-group",
-        `opencode-${token}`,
-        "-execute",
-        `${callback} focus ${token}`,
-      ])
     },
     doctor() {
       let state = "absent"
