@@ -38,5 +38,5 @@ updates use the local `obsidian_` tools in the configured vault; otherwise draft
 conversation. The vault and note rules are in `personal-assistant`. Service configuration changes
 use the engineering workflow. Setup uses `opencode-assistant setup` in the user's terminal; do not
 request passwords in chat or claim a configured connector has account access until a real read
-succeeds. Gmail uses `opencode mcp auth google` for browser authorization after the Google MCP
-callback configuration is deployed; the setup helper does not store Google tokens.
+succeeds. Gmail uses the `gwscli` CLI. The user signs in with `gwscli auth login` in their terminal;
+the setup helper does not store Google tokens.

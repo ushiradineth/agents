@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "actual-mcp-server": "0.25.1"
+    "@actual-app/cli": "26.7.0"
   }
 }

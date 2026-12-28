@@ -89,48 +89,43 @@
           "effect": "allow"
         },
         {
-          "action": "actualbudget_*",
-          "resource": "*",
-          "effect": "allow"
-        },
-        {
           "action": "documents_read",
           "resource": "*",
           "effect": "allow"
         },
         {
-          "action": "google_search_gmail_messages",
-          "resource": "*",
+          "action": "shell",
+          "resource": "gwscli gmail get_message*",
           "effect": "allow"
         },
         {
-          "action": "google_get_gmail_message_content",
-          "resource": "*",
+          "action": "shell",
+          "resource": "gwscli gmail get_thread*",
           "effect": "allow"
         },
         {
-          "action": "google_get_gmail_messages_content_batch",
-          "resource": "*",
+          "action": "shell",
+          "resource": "gwscli gmail list_labels*",
           "effect": "allow"
         },
         {
-          "action": "google_get_gmail_thread_content",
-          "resource": "*",
+          "action": "shell",
+          "resource": "gwscli gmail search_threads*",
           "effect": "allow"
         },
         {
-          "action": "google_get_gmail_threads_content_batch",
-          "resource": "*",
+          "action": "shell",
+          "resource": "gwscli auth status*",
           "effect": "allow"
         },
         {
-          "action": "google_get_gmail_attachment_content",
-          "resource": "*",
+          "action": "shell",
+          "resource": "opencode-assistant actual budgets months*",
           "effect": "allow"
         },
         {
-          "action": "google_list_gmail_labels",
-          "resource": "*",
+          "action": "shell",
+          "resource": "opencode-assistant actual schedules list*",
           "effect": "allow"
         }
       ]
@@ -181,22 +176,12 @@
   },
   "permissions": [
     {
-      "action": "actualbudget_*",
-      "resource": "*",
-      "effect": "deny"
-    },
-    {
       "action": "documents_*",
       "resource": "*",
       "effect": "deny"
     },
     {
       "action": "obsidian_*",
-      "resource": "*",
-      "effect": "deny"
-    },
-    {
-      "action": "google_*",
       "resource": "*",
       "effect": "deny"
     },
@@ -389,41 +374,501 @@
       "action": "external_directory",
       "resource": "~/Downloads/**",
       "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli calendar create_event*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli calendar delete_event*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli calendar respond_to_event*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli calendar update_event*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat add_membership*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat add_reaction*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat create_conversation*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat mark_as_read*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat mark_as_unread*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat remove_membership*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat send_message*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat update_membership*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli chat update_notification_settings*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli docs update_doc*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive add_comment_reply*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive copy_file*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive create_file*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive request_access*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive resolve_comment_thread*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive share_file*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive trash_file*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive update_file*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli drive upload_file_revision*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail apply_sensitive_message_label*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail apply_sensitive_thread_label*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail create_draft*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail create_filter*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail create_label*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail forward*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail label_message*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail label_thread*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail mark_message_spam*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail mark_thread_spam*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail reply*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail send_message*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail trash_message*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail trash_thread*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail unlabel_message*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail unlabel_thread*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail unmark_message_spam*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail unmark_thread_spam*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail untrash_message*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail untrash_thread*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail update_draft*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail update_label*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli gmail update_message_labels*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli sheets append_values*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli sheets batch_clear_values*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli sheets copy_sheet_to_another_spreadsheet*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli sheets insert_dimension*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli sheets update_formulas*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli sheets update_spreadsheet*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli sheets update_values*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli slides update_presentation*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks complete_task*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks create_task*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks create_task_list*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks delete_task*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks move_task*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks incomplete_task*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks undelete_task*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks update_task*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "gwscli tasks update_task_list*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual accounts close*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual accounts create*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual accounts delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual accounts reopen*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual accounts update*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual budgets apply-template*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual budgets download*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual budgets hold-next-month*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual budgets reset-hold*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual budgets set-amount*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual budgets set-carryover*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual categories create*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual categories delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual categories update*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual category-groups create*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual category-groups delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual category-groups update*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual payees create*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual payees delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual payees merge*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual payees update*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual rules create*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual rules delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual rules update*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual schedules create*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual schedules delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual schedules update*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual tags create*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual tags delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual tags update*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual transactions add*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual transactions delete*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual transactions import*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "opencode-assistant actual transactions update*",
+      "effect": "ask"
     }
   ],
   "mcp": {
     "servers": {
-      "actualbudget": {
-        "type": "local",
-        "command": ["opencode-assistant", "run", "actualbudget"],
-        "timeout": {
-          "catalog": 30000,
-          "execution": 30000
-        },
-        "disabled": false
-      },
       "documents": {
         "type": "local",
         "command": ["opencode-assistant", "run", "documents"],
         "timeout": {
           "catalog": 120000,
           "execution": 120000
-        },
-        "disabled": false
-      },
-      "google": {
-        "type": "remote",
-        "url": "https://gmcp.shupi.ushira.com/mcp",
-        "headers": {
-          "X-Workspace-MCP-Profile": "gmail-readonly"
-        },
-        "oauth": {
-          "redirect_uri": "http://127.0.0.1:19876/mcp/oauth/callback",
-          "scope": "openid https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/gmail.readonly"
-        },
-        "timeout": {
-          "catalog": 30000,
-          "execution": 30000
         },
         "disabled": false
       }

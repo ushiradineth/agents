@@ -152,18 +152,19 @@ accepts document parameters rather than shell commands or executable code. Pytho
 and Tesseract are packaged through Nix; no private document is uploaded for conversion. Encrypted
 PDFs require an unlocked local copy. Other formats continue to use their existing readers.
 
-Shell and arbitrary context-mode execution remain denied for the assistant.
+For the assistant, shell is denied except the four read-only `gwscli` commands above, and arbitrary
+context-mode execution remains denied.
 
-Gmail uses the existing Google Workspace MCP on shupi over the tailnet. The assistant can use seven
-mail read tools: search, message/thread reads (single or batch), attachment retrieval and label
-listing. Other Google services and all mailbox changes remain denied, including sends, saved Gmail
-drafts, marking read, archiving and deletion. Replies can be drafted in chat. Email results include
-source message links; downloading an attachment does not prove it was read.
+Gmail uses the `gwscli` CLI, signed in as `ushiradineth@gmail.com`, not an MCP server. Through
+shell, the assistant may run only `gwscli gmail search_threads`, `get_thread`, `get_message`,
+`list_labels` and `gwscli auth status`. Sends, drafts, marking read, archiving, deletion and label
+changes remain denied. Replies can be drafted in chat. Email results include source message links;
+downloading an attachment does not prove it was read.
 
-Actual Budget is enforced read-only, with one configured budget Sync ID and a small analysis/query
-toolset. It cannot change transactions, move money, switch budgets or run bank sync. Draft reviews
-stay in the conversation. Tax preparation establishes jurisdiction/year before applying current
-official rules. Health is deferred.
+Actual Budget is read-only for the assistant, with one configured budget Sync ID. Its shell
+allowlist is `budgets months` and `schedules list` only. It cannot change transactions, move money,
+switch budgets or run bank sync. Draft reviews stay in the conversation. Tax preparation establishes
+jurisdiction/year before applying current official rules. Health is deferred.
 
 Obsidian replaces the former hosted notebook workflow with local file access. The vault root and
 note-edit rules live in `skills/personal-assistant/SKILL.md`, with enforcement in
@@ -176,13 +177,13 @@ plugin settings, credentials and attachments are outside the write scope. Selfsy
 replication through Obsidian; a successful file edit proves local persistence, not delivery to
 another device. No extra MCP connector or Selfsync server credentials are needed.
 
-The Actual Budget connector and its transitive dependencies are integrity-locked under
-`shared/assistant/connectors/` and packaged with Node 24. It runs locally over stdio; no public MCP
-service or runtime package download is needed. The assistant reads only the service needed for the
+The Actual CLI and its transitive dependencies are integrity-locked under
+`shared/assistant/connectors/` and packaged with Node 24. It runs locally as a child process; no MCP
+server or runtime package download is needed. The assistant reads only the service needed for the
 current request. Local connector reads still send tool results to the configured model.
 
-Actual Budget, Documents, and Google do not connect at OpenCode startup. Before using one, open
-`/mcps` and connect just that server. Browse still connects automatically.
+Documents does not connect at OpenCode startup. Before using it, open `/mcps` and connect just that
+server. Browse still connects automatically. Actual Budget needs no connection step.
 
 After the authorized system activation, enter credentials in your own terminal:
 
@@ -191,25 +192,21 @@ opencode-assistant setup actualbudget
 opencode-assistant status
 ```
 
-For Gmail, deploy the Google MCP callback change, activate this harness, then run
-`opencode mcp auth google` and complete the browser sign-in as `ushiradineth@gmail.com`. OpenCode
-requests identity and Gmail read-only scopes and manages its own tokens outside this repository. The
-Gmail profile selects a tailnet-protected route that supplies the matching OAuth scope hint, so the
-shared server's broader advertisement does not expand this request. The server allowlist adds
-OpenCode's exact callback `http://127.0.0.1:19876/mcp/oauth/callback` while retaining the existing
-app callback. Its shared server permissions stay unchanged; the explicit OpenCode tool allowlist
-limits this assistant. `opencode mcp debug google` diagnoses discovery and authentication without
-treating registration as proof of mailbox access.
+For Gmail, the user signs in once in their terminal with `gwscli auth setup` and
+`gwscli auth login`, as `ushiradineth@gmail.com`. The CLI stores its own tokens outside this
+repository. The `assistant` agent may run only the read commands allowed in `shared/policy.json`
+(`gwscli gmail search_threads`, `get_thread`, `get_message`, `list_labels` and
+`gwscli auth status`). Verify the grant with `gwscli auth status`, not by the command returning.
 
 The setup commands use the helper installed by the OpenCode Home Manager module. Passwords are
 hidden and saved in mode-0600 files under `~/.config/opencode-assistant/`, outside this repository
 and the Nix store. The budget cache lives under `~/.local/share/opencode-assistant/`. XDG overrides
-are respected. `status` proves configuration only. Restart OpenCode, connect Actual Budget through
-`/mcps`, then request a harmless budget read to verify account access. Never create test
-transactions for setup.
+are respected. `status` proves configuration only. Restart OpenCode, then run
+`opencode-assistant actual budgets months` to verify budget access. Never create test transactions
+for setup.
 
-Changing `hosts/shupi/services/actualbudget.nix`, Google deployment or connector code remains
-engineering work in `jiyu`, with the normal repository checks and deployment boundaries.
+Changing `hosts/shupi/services/actualbudget.nix` or connector code remains engineering work in
+`jiyu`, with the normal repository checks and deployment boundaries.
 
 Model defaults come from `shared/models.json`. OpenCode pins `general` to the coding model,
 `explore` and titles to the light model, and `reviewer` to the OpenAI escalation model. These are
@@ -228,9 +225,6 @@ OpenCode is pinned to V2 `2.2.5` through a package-only override. Other llm-agen
 `flake.lock` retain their existing revisions. Both `opencode` and the upstream Nix package's
 `opencode2` command run this version. Global terminal settings are managed in `cli.json`. V2 has no
 LSP tools; verification uses the project's lint, typecheck and compiler commands.
-
-Google MCP keeps the explicit `127.0.0.1:19876/mcp/oauth/callback` redirect already allowed by the
-server. V2 otherwise chooses an ephemeral callback port and a different default path.
 
 Context-mode is pinned to `2.2.0`, using its upstream V2 server entrypoint. Its tools, hooks and
 compaction recovery must work inside the packaged OpenCode runtime; changing the shell's Node

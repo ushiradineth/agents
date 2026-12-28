@@ -23,7 +23,6 @@
     src = ./connectors;
     npmDeps = pkgs.importNpmLock {npmRoot = ./connectors;};
     inherit (pkgs.importNpmLock) npmConfigHook;
-    npmFlags = ["--ignore-scripts"];
     dontNpmBuild = true;
     installPhase = ''
       runHook preInstall

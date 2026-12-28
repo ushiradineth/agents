@@ -12,23 +12,13 @@ The self-hosted Selfsync service in `hosts/shupi/services/selfsync/` and its Obs
 replication separately; they are not an agent transport. Recheck native file permissions and
 readback when the vault location or OpenCode version changes.
 
-The community Actual Budget MCP connector is pinned in `shared/assistant/connectors/package.json`
-and its integrity-locked dependency file:
+Actual Budget uses the official `@actual-app/cli` 26.7.0, pinned in
+`shared/assistant/connectors/package.json` with its integrity-locked dependency file. The version
+matches the shupi server image. The CLI is MIT-licensed; its package retains upstream license files.
+When upgrading either the server image or the CLI, update both together and exercise
+`budgets months` and `schedules list`.
 
-- [Actual MCP Server 0.25.1](https://github.com/agigante80/actual-mcp-server): local stdio
-  transport, official `@actual-app/api`, server-enforced read-only mode and selected toolsets. The
-  connector is MIT-licensed; its npm package retains upstream license files. This link is
-  provenance, not instructions to install a moving main branch. Update the package lock and exercise
-  native tool discovery, permissions and representative service reads when upgrading.
-
-Gmail uses the existing MIT-licensed
-[Google Workspace MCP](https://github.com/taylorwilsdon/google_workspace_mcp/tree/2e9e9e785d30abaf89cf181c548d172b09ed0150),
-whose pinned image and local patches are managed by `hosts/shupi/services/google-mcp.nix` and
-`containers/google-mcp/`. OpenCode uses its native remote MCP/OAuth support; no Google connector is
-added to the npm lock. The shared server supports other Google services and write operations, but
-the personal assistant receives only an explicit set of Gmail reads and requests Gmail read-only
-OAuth access. Recheck the advertised schemas, native permission filtering and OAuth scopes when
-upgrading either OpenCode or the server. The server's profile-specific Traefik route narrows the
-OAuth challenge for this client: pinned OpenCode otherwise replaces the configured scope with the
-broader server advertisement. The route preserves the existing tailnet restriction and shared
-endpoint; it does not add a connector process or change other clients' permissions.
+Gmail uses the `gwscli` Google Workspace CLI (Homebrew cask `gwscli`), signed in with a personal
+OAuth client for `ushiradineth@gmail.com`. The assistant's shell allowlist covers only Gmail reads
+and `auth status`; the main agent asks before any `gwscli` write. Recheck `gwscli commands`
+annotations and the `gwscli` rules in `shared/policy.json` when upgrading the CLI.

@@ -4,7 +4,7 @@ let
   models = builtins.fromJSON (builtins.readFile ../../shared/models.json);
   coding = builtins.head models.coding;
   quick = builtins.head models.explore;
-  onDemandServers = ["actualbudget" "documents" "google"];
+  onDemandServers = ["documents"];
 in
   base
   // policy

@@ -19,7 +19,7 @@ const services = {
     optional: ["ACTUAL_BUDGET_PASSWORD"],
     url: "ACTUAL_SERVER_URL",
     defaultUrl: "https://ab.shupi.ushira.com",
-    entry: "actual-mcp-server/bin/actual-mcp-server.js",
+    entry: "@actual-app/cli/dist/cli.js",
   },
 } as const
 
@@ -130,7 +130,7 @@ export async function readCredentials(service: Service, env = process.env) {
   }
 }
 
-export async function launchPlan(service: Service, env = process.env) {
+export async function cliPlan(service: Service, env = process.env) {
   const credentials = await readCredentials(service, env)
   const modules = env.OPENCODE_ASSISTANT_MODULES
   if (!modules)
@@ -144,12 +144,8 @@ export async function launchPlan(service: Service, env = process.env) {
   )
   await privateDirectory(dirname(cwd))
   await privateDirectory(cwd)
-  try {
-    await lstat(join(cwd, ".env"))
-    throw new Error(`Unexpected .env in ${cwd}; move it aside before starting the connector`)
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
-  }
+  const cache = join(cwd, "cache")
+  await privateDirectory(cache)
   const inherited = new Set([
     "PATH",
     "HOME",
@@ -176,22 +172,19 @@ export async function launchPlan(service: Service, env = process.env) {
   const childEnv: NodeJS.ProcessEnv = Object.fromEntries(
     Object.entries(env).filter(([key]) => inherited.has(key))
   )
-  Object.assign(childEnv, credentials, { XDG_CONFIG_HOME: join(cwd, "config") })
-  await privateDirectory(join(cwd, "cache"))
+  // The CLI reads these from the environment, so the password never appears in argv.
   Object.assign(childEnv, {
-    MCP_READ_ONLY: "true",
-    MCP_TOOLSETS: "chat,analysis",
-    MCP_TOOLS: "actual_budgets_getMonths,actual_schedules_get",
-    MCP_BRIDGE_DATA_DIR: join(cwd, "cache"),
-    MCP_BRIDGE_STORE_LOGS: "false",
-    MCP_BRIDGE_LOG_LEVEL: "warn",
-    MCP_BRIDGE_DEBUG_TRANSPORT: "false",
-    NODE_ENV: "production",
+    ACTUAL_SERVER_URL: credentials.ACTUAL_SERVER_URL,
+    ACTUAL_PASSWORD: credentials.ACTUAL_PASSWORD,
+    ACTUAL_SYNC_ID: credentials.ACTUAL_BUDGET_SYNC_ID,
+    ACTUAL_DATA_DIR: cache,
   })
+  if (credentials.ACTUAL_BUDGET_PASSWORD)
+    childEnv.ACTUAL_ENCRYPTION_PASSWORD = credentials.ACTUAL_BUDGET_PASSWORD
   return {
     cwd,
     env: childEnv,
-    args: [join(modules, services[service].entry), "--stdio"],
+    args: [join(modules, services[service].entry)],
   }
 }
 
@@ -283,26 +276,29 @@ async function main() {
     if (!modules || !reader) throw new Error("Use the Nix-packaged opencode-assistant command")
     return serveDocuments(modules, reader)
   }
-  if ((command !== "setup" && command !== "run") || selected !== "actualbudget") {
-    throw new Error(
-      "Usage: opencode-assistant status | setup actualbudget | run <actualbudget|documents>"
-    )
+  if (command === "setup" && selected === "actualbudget") return setup(selected)
+  if (command === "actual") {
+    // Passthrough to the Actual CLI. Arguments are whatever the caller typed after `actual`.
+    const plan = await cliPlan("actualbudget")
+    const child = spawn(process.execPath, [...plan.args, ...process.argv.slice(3)], {
+      cwd: plan.cwd,
+      env: plan.env,
+      stdio: "inherit",
+    })
+    for (const signal of ["SIGINT", "SIGTERM"] as const)
+      process.on(signal, () => child.kill(signal))
+    child.on("error", () => {
+      process.stderr.write("Unable to start the Actual CLI\n")
+      process.exitCode = 1
+    })
+    child.on("exit", (code, signal) => {
+      process.exitCode = code ?? (signal ? 1 : 0)
+    })
+    return
   }
-  if (command === "setup") return setup(selected)
-  const plan = await launchPlan(selected)
-  const child = spawn(process.execPath, plan.args, {
-    cwd: plan.cwd,
-    env: plan.env,
-    stdio: "inherit",
-  })
-  for (const signal of ["SIGINT", "SIGTERM"] as const) process.on(signal, () => child.kill(signal))
-  child.on("error", () => {
-    process.stderr.write(`Unable to start ${selected} connector\n`)
-    process.exitCode = 1
-  })
-  child.on("exit", (code, signal) => {
-    process.exitCode = code ?? (signal ? 1 : 0)
-  })
+  throw new Error(
+    "Usage: opencode-assistant status | setup actualbudget | actual <args> | run documents"
+  )
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

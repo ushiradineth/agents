@@ -109,11 +109,11 @@ inherit the parent's selection and thinking level; Auto then routes using their 
 commands honor their `agent` frontmatter; ordinary skill commands keep the current role. OpenCode's
 disabled plan/build roles and its title generation model do not have a separate Pi role.
 
-The assistant registers the same Actual Budget, documents and Gmail MCP servers, with the same Gmail
-tool allowlist, scope and callback URL. Existing `opencode-assistant setup` credentials are reused
-by the local connectors. In an interactive assistant session, use `/mcp` to inspect services and
-`/mcp login google` for Pi's separate OAuth login. Extension-registered servers are not loaded by
-the standalone `pi mcp` shell commands. No connection or account access is implied by registration.
+The assistant registers the documents MCP server. Actual Budget and Gmail use local CLIs through
+shell (`opencode-assistant actual`, `gwscli`), limited by the allowlist in `shared/policy.json`. In
+an interactive assistant session, use `/mcp` to inspect services. Extension-registered servers are
+not loaded by the standalone `pi mcp` shell commands. No connection or account access is implied by
+registration.
 
 ## Permission differences
 

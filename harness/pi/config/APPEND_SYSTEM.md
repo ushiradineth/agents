@@ -18,11 +18,11 @@ when a playbook calls for `todowrite`. There is no context-mode plugin in this r
 reads and Pi's native compaction. Do not invent unavailable tools.
 
 Only `assistant` can use the personal service tools and Obsidian tools. MCP tools are named
-`mcp__actualbudget__<tool>`, `mcp__documents__read`, and `mcp__google__<tool>`, corresponding to the
-shared skills' `actualbudget_<tool>`, `documents_read`, and `google_<tool>` names. The extension
-registers only the assistant's allowed service tools. `obsidian_read`, `obsidian_create` and
-`obsidian_edit` retain their names. Missing credentials require the existing local setup helper or
-Pi's `/mcp` login, never credentials in conversation.
+`mcp__documents__read`, corresponding to the shared skills' `documents_read` name. Actual Budget
+uses the `opencode-assistant actual` CLI through shell. The extension registers only the assistant's
+allowed service tools. `obsidian_read`, `obsidian_create` and `obsidian_edit` retain their names.
+Missing credentials require the existing local setup helper or Pi's `/mcp` login, never credentials
+in conversation.
 
 Direct review and audit requests on Auto go to Claude Code Opus. A delegated `reviewer` always runs
 read-only in Claude Code, even if the parent has pinned another model. For an Auto planning turn, Pi
