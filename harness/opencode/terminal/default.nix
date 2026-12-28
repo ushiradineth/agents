@@ -33,13 +33,6 @@
       exec ${pkgs.lib.getExe terminalHelper} event "$1" "$2" "$pid"
     '';
   };
-  notifierPolicy = builtins.fromJSON (builtins.readFile ./notifier.json);
-  notifierConfig =
-    notifierPolicy
-    // {
-      notification = !pkgs.stdenv.hostPlatform.isDarwin;
-      events = pkgs.lib.mapAttrs (_name: event: event // pkgs.lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {notification = false;}) notifierPolicy.events;
-    };
 in {
   home.packages = [terminalHelper attentionHelper];
   home.sessionVariables =
@@ -56,6 +49,5 @@ in {
     ".config/opencode/terminal-plugin".source = "${./config}/terminal-plugin";
     ".config/opencode/terminal/tui-context.mts".source = "${./config}/terminal/tui-context.mts";
     ".config/opencode/terminal/terminal-context.mts".source = "${./config}/terminal/terminal-context.mts";
-    ".config/opencode/opencode-notifier.json".text = builtins.toJSON notifierConfig;
   };
 }

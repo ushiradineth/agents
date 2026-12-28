@@ -31,7 +31,7 @@ export interface TuiContext {
 
 type TerminalContext = Pick<
   ReturnType<typeof createTerminalContext>,
-  "ownedTUI" | "refresh" | "register" | "addRoot" | "updateRoot" | "capture" | "notify" | "release"
+  "ownedTUI" | "refresh" | "register" | "addRoot" | "updateRoot" | "capture" | "release"
 >
 
 export function attachTerminalContext(
@@ -39,7 +39,7 @@ export function attachTerminalContext(
   terminal: TerminalContext = createTerminalContext({
     directory: (tui.location ?? tui.data.location.default()).directory,
   }),
-  options: { notifications?: boolean; observeSelection?: (changed: () => void) => () => void } = {}
+  options: { observeSelection?: (changed: () => void) => () => void } = {}
 ) {
   if (!terminal.ownedTUI()) return
   try {
@@ -176,13 +176,12 @@ export function attachTerminalContext(
               ? "error"
               : undefined
     if (!attention) return
-    const token = await terminal.capture({
+    await terminal.capture({
       owner,
       sessionID: root.id,
       event: attention,
       title: next.title,
     })
-    if (options.notifications ?? process.platform === "darwin") await terminal.notify(token)
   }
 
   const stop = tui.data.listen(({ details }) => {

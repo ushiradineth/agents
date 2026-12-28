@@ -213,12 +213,12 @@ static assignments, not Pi's ordered fallback router. Two reviewers using the sa
 multi-model panel. Native OpenCode skill, subagent, todo and file tools replace Cursor-specific
 calls.
 
-Native Code Mode, WakaTime, notifications and terminal integration are enabled. The tmux attention
-inbox also shows events from interactive Pi and the Codex `jiyu` profile. The upstream context-mode
-plugin provides indexed retrieval, large-output handling and compaction recovery; `jiyu-mode` owns
-the coding workflow. Context-mode supplies its native tools and hooks without a duplicate MCP
-registration or replacing project `AGENTS.md`. Use `ctx stats` in OpenCode to inspect it after
-activation.
+Native Code Mode, WakaTime and terminal integration are enabled. OpenCode notifications are not. The
+tmux attention inbox also shows events from interactive Pi and the Codex `jiyu` profile. The
+upstream context-mode plugin provides indexed retrieval, large-output handling and compaction
+recovery; `jiyu-mode` owns the coding workflow. Context-mode supplies its native tools and hooks
+without a duplicate MCP registration or replacing project `AGENTS.md`. Use `ctx stats` in OpenCode
+to inspect it after activation.
 
 OpenCode is pinned to V2 `2.2.5` through a package-only override. Other llm-agents packages and
 `flake.lock` retain their existing revisions. Both `opencode` and the upstream Nix package's
@@ -234,11 +234,10 @@ version alone does not change that runtime. WakaTime uses the official V2 packag
 `@wakatime/opencode-wakatime@1.0.0`.
 
 Terminal ownership and root-session attention run in the local V2 TUI plugin, including when the
-server is shared or remote. The notifier retains its sound policy; its server command is disabled.
-On macOS, the local terminal helper delivers notifications with exact Ghostty/tmux click targets.
-Native OpenCode notifications are disabled to avoid duplicate alerts. Headless sessions do not claim
-a terminal pane. Obsidian's V2 plugin registers the same restricted note tools and permission
-actions; its file access remains local to the server.
+server is shared or remote. The tmux inbox shows OpenCode attention state; OpenCode sends no
+notifications or sounds of its own, since Vorssaint shows them. Headless sessions do not claim a
+terminal pane. Obsidian's V2 plugin registers the same restricted note tools and permission actions;
+its file access remains local to the server.
 
 Routine shell commands and checks retain ordinary execution permission. Destructive commands,
 pushes, merges, deployment and system-switch commands retain approval patterns. These command

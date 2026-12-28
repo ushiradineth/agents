@@ -10,11 +10,7 @@
     }
   },
   "update": "disable",
-  "plugins": [
-    "@wakatime/opencode-wakatime@1.0.0",
-    "@mohak34/opencode-notifier@0.8.1",
-    "context-mode@2.2.0"
-  ],
+  "plugins": ["@wakatime/opencode-wakatime@1.0.0", "context-mode@2.2.0"],
   "providers": {
     "openai": {
       "settings": {
