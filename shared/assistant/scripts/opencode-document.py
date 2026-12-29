@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, HTTPSHandler
@@ -19,6 +20,33 @@ MAX_BYTES = 25 * 1024 * 1024
 
 class DocumentError(ValueError):
     pass
+
+
+def protect_credentials(path):
+    policy = Path(os.environ.get(
+        "OPENCODE_CREDENTIAL_POLICY", Path(__file__).resolve().parents[2] / "policy.json"
+    ))
+    rules = json.loads(policy.read_text())["agents"]["assistant"]["permissions"]
+
+    def comparable(value):
+        value = str(value)
+        return unicodedata.normalize("NFC", value).lower() if sys.platform == "darwin" else value
+
+    path = path.resolve()
+    target = comparable(path)
+    for rule in rules:
+        resource = rule["resource"]
+        if rule["action"] != "read" or rule["effect"] != "deny" or "*" in resource:
+            continue
+        paths = [resource]
+        for prefix, variable in [("~/.config/", "XDG_CONFIG_HOME"), ("~/.local/share/", "XDG_DATA_HOME")]:
+            if resource.startswith(prefix) and os.environ.get(variable):
+                paths.append(str(Path(os.environ[variable]) / resource[len(prefix):]))
+        for value in paths:
+            root = comparable(Path(value).expanduser().resolve())
+            if target == root or target.startswith(root.rstrip("/") + "/"):
+                raise DocumentError("Credential access is denied for assistant.")
+    return path
 
 
 def integer(request, name, default, minimum, maximum):
@@ -148,6 +176,7 @@ def read_document(request):
             path = Path(source).expanduser()
             if not path.is_absolute():
                 raise DocumentError("Local sources require an absolute path")
+            path = protect_credentials(path)
             if not path.is_file():
                 raise DocumentError("Local source is unavailable or is not a regular file")
         if path.stat().st_size > MAX_BYTES:

@@ -14,6 +14,7 @@
     text = ''
       export OPENCODE_PDFTOPPM=${pkgs.poppler-utils}/bin/pdftoppm
       export OPENCODE_TESSERACT=${documentOcr}/bin/tesseract
+      export OPENCODE_CREDENTIAL_POLICY=${../policy.json}
       exec ${documentPython}/bin/python3 -I ${./scripts/opencode-document.py}
     '';
   };

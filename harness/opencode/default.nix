@@ -36,7 +36,7 @@
     ln -s ${./config/HARNESS.md} "$out/HARNESS.md"
     ln -s ${./config/cli.json} "$out/cli.json"
     ln -s ${settings} "$out/opencode.json"
-    cp -R ${shared}/{AGENTS.md,CLAUDE.md,commands,instructions,prompts,skills,tools} "$out/"
+    cp -R ${shared}/{AGENTS.md,CLAUDE.md,assistant-credentials.ts,policy.json,commands,instructions,prompts,skills,tools} "$out/"
   '';
 in {
   imports = [./terminal];
