@@ -130,6 +130,21 @@ export async function readCredentials(service: Service, env = process.env) {
   }
 }
 
+function rejectRedirectingActualOptions(args: string[]) {
+  const options = [
+    "--server-url",
+    "--password",
+    "--session-token",
+    "--sync-id",
+    "--data-dir",
+    "--encryption-password",
+  ]
+  for (const arg of args) {
+    const option = options.find((name) => arg === name || arg.startsWith(`${name}=`))
+    if (option) throw new Error(`Refusing Actual CLI option ${option}`)
+  }
+}
+
 export async function cliPlan(service: Service, env = process.env) {
   const credentials = await readCredentials(service, env)
   const modules = env.OPENCODE_ASSISTANT_MODULES
@@ -176,6 +191,7 @@ export async function cliPlan(service: Service, env = process.env) {
   Object.assign(childEnv, {
     ACTUAL_SERVER_URL: credentials.ACTUAL_SERVER_URL,
     ACTUAL_PASSWORD: credentials.ACTUAL_PASSWORD,
+    ACTUAL_SESSION_TOKEN: "",
     ACTUAL_SYNC_ID: credentials.ACTUAL_BUDGET_SYNC_ID,
     ACTUAL_DATA_DIR: cache,
   })
@@ -279,8 +295,10 @@ async function main() {
   if (command === "setup" && selected === "actualbudget") return setup(selected)
   if (command === "actual") {
     // Passthrough to the Actual CLI. Arguments are whatever the caller typed after `actual`.
+    const args = process.argv.slice(3)
+    rejectRedirectingActualOptions(args)
     const plan = await cliPlan("actualbudget")
-    const child = spawn(process.execPath, [...plan.args, ...process.argv.slice(3)], {
+    const child = spawn(process.execPath, [...plan.args, ...args], {
       cwd: plan.cwd,
       env: plan.env,
       stdio: "inherit",
