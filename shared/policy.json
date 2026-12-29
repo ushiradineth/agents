@@ -390,6 +390,66 @@
         },
         {
           "action": "read",
+          "resource": "~/.local/share/opencode/opencode.db",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/opencode.db/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/opencode.db",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/opencode.db/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/opencode.db-wal",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/opencode.db-wal/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/opencode.db-wal",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/opencode.db-wal/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/opencode.db-shm",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/opencode.db-shm/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/opencode.db-shm",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/opencode.db-shm/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
           "resource": "~/.pi",
           "effect": "deny"
         },
