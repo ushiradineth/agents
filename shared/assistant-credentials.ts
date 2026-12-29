@@ -1,13 +1,14 @@
-import { readFileSync, realpathSync } from "node:fs"
+import { readFileSync, realpathSync, statSync } from "node:fs"
 import { homedir } from "node:os"
 import { basename, dirname, resolve } from "node:path"
 
 const denied = "Credential access is denied for assistant."
 const narrower = "Search a narrower folder that does not contain credentials."
+const dataVolume = "/System/Volumes/Data"
 
 function canonical(path: string): string {
   try {
-    return realpathSync(path)
+    return realpathSync.native(path)
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
     const parent = dirname(path)
@@ -17,7 +18,31 @@ function canonical(path: string): string {
 }
 
 function comparable(path: string) {
-  return process.platform === "darwin" ? path.normalize("NFC").toLowerCase() : path
+  if (process.platform !== "darwin") return path
+  const normalized = path.normalize("NFC").toLowerCase()
+  const prefix = dataVolume.toLowerCase()
+  return within(normalized, prefix) ? normalized.slice(prefix.length) || "/" : normalized
+}
+
+function identity(path: string) {
+  try {
+    const info = statSync(path, { bigint: true })
+    return `${info.dev}:${info.ino}`
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
+    return undefined
+  }
+}
+
+function ancestors(path: string) {
+  const ids = new Set<string>()
+  for (;;) {
+    const id = identity(path)
+    if (id !== undefined) ids.add(id)
+    const parent = dirname(path)
+    if (parent === path) return ids
+    path = parent
+  }
 }
 
 function within(path: string, root: string) {
@@ -47,7 +72,7 @@ export function credentialRoots(policy: string) {
         if (value && resource.startsWith(prefix))
           paths.push(resolve(value, resource.slice(prefix.length)))
       }
-      return paths.map((path) => comparable(canonical(path)))
+      return paths.map(canonical)
     })
 }
 
@@ -72,9 +97,25 @@ export function protectCredentials(
   if (typeof raw !== "string") throw new Error("Cannot verify the file path.")
   const target = canonical(resolve(cwd, expand(raw, homedir())))
   const path = comparable(target)
+  const targetID = identity(target)
+  const parents = ancestors(target)
+  // The Data-volume mount is not an inode alias of /, but exposes its files.
+  if (
+    search &&
+    process.platform === "darwin" &&
+    (within(dataVolume.toLowerCase(), path) ||
+      (targetID !== undefined && ancestors(dataVolume).has(targetID)))
+  )
+    throw new Error(narrower)
   for (const root of credentialRoots(policy)) {
-    if (within(path, root)) throw new Error(search ? narrower : denied)
-    if (search && within(root, path)) throw new Error(narrower)
+    const rootID = identity(root)
+    if (within(path, comparable(root)) || (rootID !== undefined && parents.has(rootID)))
+      throw new Error(search ? narrower : denied)
+    if (
+      search &&
+      (within(comparable(root), path) || (targetID !== undefined && ancestors(root).has(targetID)))
+    )
+      throw new Error(narrower)
   }
   // Use the checked spelling, including for an explicitly selected symlink root.
   input.path = target

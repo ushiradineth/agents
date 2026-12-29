@@ -30,10 +30,25 @@ def protect_credentials(path):
 
     def comparable(value):
         value = str(value)
-        return unicodedata.normalize("NFC", value).lower() if sys.platform == "darwin" else value
+        if sys.platform != "darwin":
+            return value
+        value = unicodedata.normalize("NFC", value).lower()
+        prefix = "/system/volumes/data"
+        if value == prefix or value.startswith(prefix + "/"):
+            return value[len(prefix):] or "/"
+        return value
+
+    def identity(value):
+        try:
+            info = value.stat()
+            return info.st_dev, info.st_ino
+        except FileNotFoundError:
+            return None
 
     path = path.resolve()
     target = comparable(path)
+    parents = {identity(value) for value in [path, *path.parents]}
+    parents.discard(None)
     for rule in rules:
         resource = rule["resource"]
         if rule["action"] != "read" or rule["effect"] != "deny" or "*" in resource:
@@ -43,8 +58,9 @@ def protect_credentials(path):
             if resource.startswith(prefix) and os.environ.get(variable):
                 paths.append(str(Path(os.environ[variable]) / resource[len(prefix):]))
         for value in paths:
-            root = comparable(Path(value).expanduser().resolve())
-            if target == root or target.startswith(root.rstrip("/") + "/"):
+            resolved = Path(value).expanduser().resolve()
+            root = comparable(resolved)
+            if identity(resolved) in parents or target == root or target.startswith(root.rstrip("/") + "/"):
                 raise DocumentError("Credential access is denied for assistant.")
     return path
 

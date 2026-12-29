@@ -487,6 +487,106 @@
           "action": "external_directory",
           "resource": "/private/var/run/agenix.d/*",
           "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/mcp-auth.json",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/mcp-auth.json/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/mcp-auth.json",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/mcp-auth.json/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.azure",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.azure/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.azure",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.azure/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.config/gcloud",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.config/gcloud/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.config/gcloud",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.config/gcloud/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.terraform.d",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.terraform.d/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.terraform.d",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.terraform.d/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library/Preferences/.wrangler",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library/Preferences/.wrangler/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/Preferences/.wrangler",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/Preferences/.wrangler/*",
+          "effect": "deny"
         }
       ]
     },
