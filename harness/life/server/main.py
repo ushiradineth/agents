@@ -191,9 +191,15 @@ class Server:
             name = params.get("name")
             if (set(params) - {"name", "arguments", "_meta"} or type(name) is not str
                     or name not in self.registry.tools):
-                self.audit.write("unknown", "refused")
+                try:
+                    self.audit.write("unknown", "refused")
+                except Exception:
+                    return error(identifier, -32000, "Audit unavailable")
                 return error(identifier, -32602, "Invalid tool call")
-            result = self.registry.call(name, params.get("arguments", {}), self.audit)
+            try:
+                result = self.registry.call(name, params.get("arguments", {}), self.audit)
+            except Exception:
+                return error(identifier, -32000, "Audit unavailable")
         return {"jsonrpc": "2.0", "id": identifier, "result": result}
 
 

@@ -8,7 +8,7 @@
   cacert,
   callPackage,
   gwscliPath,
-  approvalPackage,
+  approvalPackage ? null,
   assistantPackage ? callPackage ../../../shared/assistant/package.nix {},
 }: let
   source = lib.fileset.toSource {
@@ -18,14 +18,19 @@
   ocr = tesseract.override {enableLanguages = ["eng"];};
 in
   assert lib.hasPrefix "/" gwscliPath;
-  assert lib.isDerivation assistantPackage && lib.isDerivation approvalPackage;
+  assert lib.isDerivation assistantPackage;
+  assert approvalPackage == null || lib.isDerivation approvalPackage;
     runCommand "life-server-1.0.0" {inherit gwscliPath;} ''
       mkdir -p "$out/lib/life-server" "$out/bin"
       cp ${source}/*.py "$out/lib/life-server/"
       substituteInPlace "$out/lib/life-server/config.py" \
         --replace-fail '@gwscli@' "$gwscliPath" \
         --replace-fail '@assistant@' '${assistantPackage}/bin/opencode-assistant' \
-        --replace-fail '@approver@' '${approvalPackage}/bin/life-approve' \
+        --replace-fail '@approver@' '${
+        if approvalPackage == null
+        then ""
+        else "${approvalPackage}/bin/life-approve"
+      }' \
         --replace-fail '@pdftotext@' '${poppler-utils}/bin/pdftotext' \
         --replace-fail '@pdfinfo@' '${poppler-utils}/bin/pdfinfo' \
         --replace-fail '@pdftoppm@' '${poppler-utils}/bin/pdftoppm' \
