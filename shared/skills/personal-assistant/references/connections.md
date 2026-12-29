@@ -18,7 +18,8 @@ Actual Budget defaults to `https://ab.shupi.ushira.com`. Supply the server login
 personal budget's Sync ID from Actual Settings → Advanced. An encrypted budget also needs its
 separate encryption password. The helper runs the pinned Actual CLI (`@actual-app/cli` 26.7.0,
 matching the server image) as `opencode-assistant actual <args>`. It injects the saved credentials
-as environment variables, so passwords never appear in command arguments. The assistant may run only
+as environment variables, so passwords never appear in command arguments. Connection, identity,
+budget and data-directory options passed to `actual` are refused. The assistant may run only
 `budgets months` and `schedules list`. The CLI keeps its local budget cache beneath
 `${XDG_DATA_HOME:-~/.local/share}/opencode-assistant/actualbudget/cache`, outside project
 directories. The CLI downloads a local copy for queries; server health alone does not prove access.
