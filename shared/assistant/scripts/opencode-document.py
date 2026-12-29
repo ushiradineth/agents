@@ -45,23 +45,62 @@ def protect_credentials(path):
         except FileNotFoundError:
             return None
 
+    def same(first, second):
+        if comparable(first) == comparable(second):
+            return True
+        found = identity(first)
+        return found is not None and found == identity(second)
+
     path = path.resolve()
-    target = comparable(path)
-    parents = {identity(value) for value in [path, *path.parents]}
-    parents.discard(None)
+    home = Path.home().resolve()
+
+    # Spell a path inside an XDG home as if that home were in its default place.
+    target = path
+    overrides = [
+        (Path(os.environ[variable]).resolve(), fallback)
+        for variable, fallback in [
+            ("XDG_CONFIG_HOME", ".config"), ("XDG_DATA_HOME", ".local/share"),
+            ("XDG_STATE_HOME", ".local/state"), ("XDG_CACHE_HOME", ".cache"),
+        ]
+        if os.path.isabs(os.environ.get(variable, ""))
+    ]
+    for part in [path, *path.parents]:
+        match = next(((root, fallback) for root, fallback in overrides if same(part, root)), None)
+        if match:
+            target = home / match[1] / path.relative_to(part)
+            break
+
+    # The assistant's `read` rules from policy.json, in order. The last match wins, as in OpenCode.
+    denied = False
     for rule in rules:
         resource = rule["resource"]
-        if rule["action"] != "read" or rule["effect"] != "deny" or "*" in resource:
+        if rule["action"] != "read" or resource == "*":
             continue
-        paths = [resource]
-        for prefix, variable in [("~/.config/", "XDG_CONFIG_HOME"), ("~/.local/share/", "XDG_DATA_HOME")]:
-            if resource.startswith(prefix) and os.environ.get(variable):
-                paths.append(str(Path(os.environ[variable]) / resource[len(prefix):]))
-        for value in paths:
-            resolved = Path(value).expanduser().resolve()
-            root = comparable(resolved)
-            if identity(resolved) in parents or target == root or target.startswith(root.rstrip("/") + "/"):
-                raise DocumentError("Credential access is denied for assistant.")
+        pattern = str(home) + resource[1:] if resource.startswith("~/") else resource
+        # `dir/name*` covers every entry of dir that starts with name, and everything below it.
+        wildcard = pattern.endswith("*")
+        directory, prefix = pattern.rsplit("/", 1) if wildcard else (pattern, "")
+        directory = Path(directory or "/")
+        if "*" in str(directory):
+            raise DocumentError("Unsupported credential rule.")
+        allow = rule["effect"] == "allow"
+        # An exception that is itself a link must not open the folder it points to.
+        if allow and comparable(directory.resolve()) != comparable(directory):
+            continue
+        directory = directory.resolve()
+        if wildcard:
+            matched = any(
+                part != part.parent
+                and comparable(part.name).startswith(comparable(prefix[:-1]))
+                and same(part.parent, directory)
+                for part in [target, *target.parents]
+            )
+        else:
+            matched = same(target, directory)
+        if matched:
+            denied = not allow
+    if denied:
+        raise DocumentError("Credential access is denied for assistant.")
     return path
 
 

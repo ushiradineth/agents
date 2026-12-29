@@ -130,343 +130,48 @@
         },
         {
           "action": "read",
-          "resource": "~/.config/opencode-assistant",
+          "resource": "~/.*",
           "effect": "deny"
         },
         {
           "action": "read",
-          "resource": "~/.config/opencode-assistant/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.config/opencode-assistant",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.config/opencode-assistant/*",
+          "resource": "~/Library",
           "effect": "deny"
         },
         {
           "action": "read",
-          "resource": "~/Library/Application Support/gwscli",
+          "resource": "~/Library/*",
           "effect": "deny"
         },
         {
           "action": "read",
-          "resource": "~/Library/Application Support/gwscli/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/Library/Application Support/gwscli",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/Library/Application Support/gwscli/*",
-          "effect": "deny"
+          "resource": "~/.local/share/opencode/tool-output",
+          "effect": "allow"
         },
         {
           "action": "read",
-          "resource": "~/.ssh",
-          "effect": "deny"
+          "resource": "~/.local/share/opencode/tool-output/*",
+          "effect": "allow"
         },
         {
           "action": "read",
-          "resource": "~/.ssh/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.ssh",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.ssh/*",
-          "effect": "deny"
+          "resource": "~/Library/CloudStorage",
+          "effect": "allow"
         },
         {
           "action": "read",
-          "resource": "~/.gnupg",
-          "effect": "deny"
+          "resource": "~/Library/CloudStorage/*",
+          "effect": "allow"
         },
         {
           "action": "read",
-          "resource": "~/.gnupg/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.gnupg",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.gnupg/*",
-          "effect": "deny"
+          "resource": "~/Library/Mobile Documents",
+          "effect": "allow"
         },
         {
           "action": "read",
-          "resource": "~/.aws",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.aws/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.aws",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.aws/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.config/gh",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.config/gh/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.config/gh",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.config/gh/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.npmrc",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.npmrc/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.npmrc",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.npmrc/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.docker/config.json",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.docker/config.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.docker/config.json",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.docker/config.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.kube",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.kube/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.kube",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.kube/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.claude",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.claude/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.claude",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.claude/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.claude.json",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.claude.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.claude.json",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.claude.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.codex/auth.json",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.codex/auth.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.codex/auth.json",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.codex/auth.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/auth.json",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/auth.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/auth.json",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/auth.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/opencode.db",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/opencode.db/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/opencode.db",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/opencode.db/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/opencode.db-wal",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/opencode.db-wal/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/opencode.db-wal",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/opencode.db-wal/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/opencode.db-shm",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/opencode.db-shm/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/opencode.db-shm",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/opencode.db-shm/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.pi",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.pi/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.pi",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.pi/*",
-          "effect": "deny"
+          "resource": "~/Library/Mobile Documents/*",
+          "effect": "allow"
         },
         {
           "action": "read",
@@ -475,16 +180,6 @@
         },
         {
           "action": "read",
-          "resource": "/run/agenix/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "/run/agenix",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
           "resource": "/run/agenix/*",
           "effect": "deny"
         },
@@ -499,6 +194,81 @@
           "effect": "deny"
         },
         {
+          "action": "read",
+          "resource": "/private/var/run/agenix.d",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/private/var/run/agenix.d/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/.vol",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/.vol/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/tool-output",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/tool-output/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/CloudStorage",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/CloudStorage/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/Mobile Documents",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/Mobile Documents/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/run/agenix",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/run/agenix/*",
+          "effect": "deny"
+        },
+        {
           "action": "external_directory",
           "resource": "/run/agenix.d",
           "effect": "deny"
@@ -509,36 +279,6 @@
           "effect": "deny"
         },
         {
-          "action": "read",
-          "resource": "~/Library/Keychains",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/Library/Keychains/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/Library/Keychains",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/Library/Keychains/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "/private/var/run/agenix.d",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "/private/var/run/agenix.d/*",
-          "effect": "deny"
-        },
-        {
           "action": "external_directory",
           "resource": "/private/var/run/agenix.d",
           "effect": "deny"
@@ -549,103 +289,13 @@
           "effect": "deny"
         },
         {
-          "action": "read",
-          "resource": "~/.local/share/opencode/mcp-auth.json",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.local/share/opencode/mcp-auth.json/*",
+          "action": "external_directory",
+          "resource": "/.vol",
           "effect": "deny"
         },
         {
           "action": "external_directory",
-          "resource": "~/.local/share/opencode/mcp-auth.json",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.local/share/opencode/mcp-auth.json/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.azure",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.azure/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.azure",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.azure/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.config/gcloud",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.config/gcloud/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.config/gcloud",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.config/gcloud/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.terraform.d",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/.terraform.d/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.terraform.d",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/.terraform.d/*",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/Library/Preferences/.wrangler",
-          "effect": "deny"
-        },
-        {
-          "action": "read",
-          "resource": "~/Library/Preferences/.wrangler/*",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/Library/Preferences/.wrangler",
-          "effect": "deny"
-        },
-        {
-          "action": "external_directory",
-          "resource": "~/Library/Preferences/.wrangler/*",
+          "resource": "/.vol/*",
           "effect": "deny"
         }
       ]

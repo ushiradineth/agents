@@ -31,12 +31,20 @@
     };
   settings = pkgs.writeText "opencode.json" (builtins.toJSON (pkgs.lib.recursiveUpdate (import ./config.nix) {mcp = {inherit servers;};}));
   files = pkgs.runCommand "opencode-config" {} ''
-    mkdir -p "$out"
-    cp -R ${./config/plugins} "$out/plugins"
+    mkdir -p "$out/plugins"
+    cp -R ${./config/plugins/obsidian} "$out/plugins/obsidian"
     ln -s ${./config/HARNESS.md} "$out/HARNESS.md"
     ln -s ${./config/cli.json} "$out/cli.json"
     ln -s ${settings} "$out/opencode.json"
-    cp -R ${shared}/{AGENTS.md,CLAUDE.md,assistant-credentials.ts,policy.json,commands,instructions,prompts,skills,tools} "$out/"
+    cp -R ${shared}/{AGENTS.md,CLAUDE.md,commands,instructions,prompts,skills,tools} "$out/"
+  '';
+  # OpenCode skips plugin files that are links, which is how `recursive` installs them. The guard is
+  # linked as a folder instead, from a tree where its relative imports resolve.
+  credentialGuard = pkgs.runCommand "opencode-credential-guard" {} ''
+    mkdir -p "$out/plugins"
+    cp -R ${./config/plugins/assistant-credentials} "$out/plugins/assistant-credentials"
+    cp ${shared + "/assistant-credentials.ts"} "$out/assistant-credentials.ts"
+    cp ${shared + "/policy.json"} "$out/policy.json"
   '';
 in {
   imports = [./terminal];
@@ -51,6 +59,8 @@ in {
     ]
     ++ pkgs.lib.optional withBrowse browse
     ++ pkgs.lib.optional withFirecrawl firecrawl;
+
+  home.file.".config/opencode/plugins/assistant-credentials".source = "${credentialGuard}/plugins/assistant-credentials";
 
   home.file.".config/opencode" = {
     recursive = true;
