@@ -7,6 +7,7 @@ import signal
 import subprocess
 import tempfile
 import time
+from contextlib import suppress
 from pathlib import Path
 from datetime import date
 
@@ -74,13 +75,15 @@ def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, disca
                 raise Refused("program failed")
             return bytes(output)
         finally:
-            try:
+            # macOS can report EPERM for a zombie-only group; cleanup must preserve the original outcome.
+            with suppress(OSError):
                 os.killpg(process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            process.wait()
-            process.stdout.close()
-            process.stderr.close()
+            with suppress(OSError):
+                process.wait()
+            with suppress(OSError):
+                process.stdout.close()
+            with suppress(OSError):
+                process.stderr.close()
 
 
 def run(program, fixed_args, values, *, positional=None, output_limit=config.MAX_RESULT):

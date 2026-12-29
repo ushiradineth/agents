@@ -63,7 +63,7 @@ class PlainHTML(HTMLParser):
             return
         if tag == "a":
             self.finish_link()
-            self.link = dict(attrs).get("href") or ""
+            self.link = next((value for name, value in attrs if name == "href"), "") or ""
         if tag in ("p", "br", "div", "li", "tr"):
             self.output.append("\n")
 
