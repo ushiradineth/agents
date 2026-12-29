@@ -35,3 +35,52 @@ repository as one licensed work.
 
 `nix fmt` formats the repository. `nix flake check` runs the formatting check. There are no tests in
 this repo.
+
+## Life (macOS)
+
+`life` is a separate Claude session with only the eight reading tools in `harness/life/server`: mail
+search/read, calendar read, Drive search/read, local file list/read and optional budget read. It
+cannot send, draft, change, delete, pay, share, browse or read mail attachments. PDF scans use
+English OCR and can have errors; cloud-only files need downloading. Reading a budget can let Actual
+post entries the owner already scheduled there. Everything read goes to Anthropic. Other programs
+running as the same macOS user remain outside these limits.
+
+Enable `programs.jiyu.life.enable = true`. It defaults to false and installs only `life`. Set
+`programs.jiyu.life.gwscliPath` to the absolute installed executable path: nix-config currently
+installs the Homebrew `gwscli` cask, so on Apple Silicon set it to `/opt/homebrew/bin/gwscli`.
+Claude defaults to `programs.claude-code.package`, which this module already selects from
+`llm-agents`; `programs.jiyu.life.claudePackage` can explicitly select that same package. Neither
+executable is looked up on PATH. A standalone build uses
+`pkgs.callPackage ./harness/life/package.nix { inherit claudePackage gwscliPath; }`. No approval
+package is needed.
+
+- `life setup` chooses readable folders, calendar and budget access, then asks before saving.
+- `life login` runs Claude's own sign-in in the separate life config folder.
+- `life check` checks sign-in, private configuration, folder reachability and the launch contract,
+  without opening mail or files or calling a model.
+- `life` starts; `life --continue` resumes with the same protections. No other arguments work.
+
+Use `life` as the terminal's own command. From an existing shell, use `exec life` (or
+`exec life --continue`) so suspending Claude cannot return to that shell.
+
+Configuration is `~/.config/life/config.json`; optional owner instructions are
+`~/.config/life/notes.md` (UTF-8, at most 16 KiB). Both must have mode 0600. State, Claude sign-in
+and transcripts live under `~/.local/state/life/` in mode 0700 folders. Keep these private files out
+of Git. Folder names with quotes or emoji work; control characters, including newlines, are refused.
+The start folder must stay empty.
+
+The one version pin is `CLAUDE_VERSION` in `harness/life/launch.py`. An update refuses to start
+until that line is deliberately changed. Before changing it, use a scratch HOME, fake Google and
+Actual executables and a local fake Messages API. Run the exact packaged flags interactively and
+inspect the outgoing tools: only the server's eight reading tools, `DeferredToolPlaceholder` and (on
+non-Haiku models) `EndConversation` may appear. Repeat after continuing and switching modes;
+exercise shell/paste, file attachment, editor, agents view, suspend and background shortcuts. Check
+hostile project/user settings and inherited secrets have no effect. Repeat every start-check refusal
+and confirm the zero-turn check makes no API request. `init` alone misses some tools, so it is
+insufficient evidence for an update. Remove raw API bodies afterwards. Only the owner can prove a
+fresh life sign-in and real account access; never copy their credentials into a probe.
+
+The start check also compares the pinned release's exact bundled plugin list in `launch.py`; review
+that list alongside the version and repeat the interactive proof before accepting changes.
+
+Changes reach an installed machine only after nix-config updates its `agents` lock and is applied.
