@@ -155,6 +155,16 @@
         },
         {
           "action": "read",
+          "resource": "~/.local/share/opencode/shell",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/shell/*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
           "resource": "~/Library/CloudStorage",
           "effect": "allow"
         },
@@ -236,6 +246,16 @@
         {
           "action": "external_directory",
           "resource": "~/.local/share/opencode/tool-output/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/shell",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/shell/*",
           "effect": "allow"
         },
         {
