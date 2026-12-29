@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, HTTPSHandler
@@ -19,6 +20,88 @@ MAX_BYTES = 25 * 1024 * 1024
 
 class DocumentError(ValueError):
     pass
+
+
+def protect_credentials(path):
+    policy = Path(os.environ.get(
+        "OPENCODE_CREDENTIAL_POLICY", Path(__file__).resolve().parents[2] / "policy.json"
+    ))
+    rules = json.loads(policy.read_text())["agents"]["assistant"]["permissions"]
+
+    def comparable(value):
+        value = str(value)
+        if sys.platform != "darwin":
+            return value
+        value = unicodedata.normalize("NFC", value).lower()
+        prefix = "/system/volumes/data"
+        if value == prefix or value.startswith(prefix + "/"):
+            return value[len(prefix):] or "/"
+        return value
+
+    def identity(value):
+        try:
+            info = value.stat()
+            return info.st_dev, info.st_ino
+        except FileNotFoundError:
+            return None
+
+    def same(first, second):
+        if comparable(first) == comparable(second):
+            return True
+        found = identity(first)
+        return found is not None and found == identity(second)
+
+    path = path.resolve()
+    home = Path.home().resolve()
+
+    # Spell a path inside an XDG home as if that home were in its default place.
+    target = path
+    overrides = [
+        (Path(os.environ[variable]).resolve(), fallback)
+        for variable, fallback in [
+            ("XDG_CONFIG_HOME", ".config"), ("XDG_DATA_HOME", ".local/share"),
+            ("XDG_STATE_HOME", ".local/state"), ("XDG_CACHE_HOME", ".cache"),
+        ]
+        if os.path.isabs(os.environ.get(variable, ""))
+    ]
+    for part in [path, *path.parents]:
+        match = next(((root, fallback) for root, fallback in overrides if same(part, root)), None)
+        if match:
+            target = home / match[1] / path.relative_to(part)
+            break
+
+    # The assistant's `read` rules from policy.json, in order. The last match wins, as in OpenCode.
+    denied = False
+    for rule in rules:
+        resource = rule["resource"]
+        if rule["action"] != "read" or resource == "*":
+            continue
+        pattern = str(home) + resource[1:] if resource.startswith("~/") else resource
+        # `dir/name*` covers every entry of dir that starts with name, and everything below it.
+        wildcard = pattern.endswith("*")
+        directory, prefix = pattern.rsplit("/", 1) if wildcard else (pattern, "")
+        directory = Path(directory or "/")
+        if "*" in str(directory):
+            raise DocumentError("Unsupported credential rule.")
+        allow = rule["effect"] == "allow"
+        # An exception that is itself a link must not open the folder it points to.
+        if allow and comparable(directory.resolve()) != comparable(directory):
+            continue
+        directory = directory.resolve()
+        if wildcard:
+            matched = any(
+                part != part.parent
+                and comparable(part.name).startswith(comparable(prefix[:-1]))
+                and same(part.parent, directory)
+                for part in [target, *target.parents]
+            )
+        else:
+            matched = same(target, directory)
+        if matched:
+            denied = not allow
+    if denied:
+        raise DocumentError("Credential access is denied for assistant.")
+    return path
 
 
 def integer(request, name, default, minimum, maximum):
@@ -148,6 +231,7 @@ def read_document(request):
             path = Path(source).expanduser()
             if not path.is_absolute():
                 raise DocumentError("Local sources require an absolute path")
+            path = protect_credentials(path)
             if not path.is_file():
                 raise DocumentError("Local source is unavailable or is not a regular file")
         if path.stat().st_size > MAX_BYTES:

@@ -32,6 +32,8 @@ export default async function (pi: ExtensionAPI) {
   const binary = process.env.PI_MANAGED_BINARY
   if (!shared || !binary) throw new Error("Start Pi with the Home Manager pi wrapper")
   const obsidian: typeof Obsidian = await import(join(shared, "tools/obsidian.ts"))
+  const { protectCredentials }: typeof import("../../../../../shared/assistant-credentials.ts") =
+    await import(join(shared, "assistant-credentials.ts"))
   const paths: typeof import("@earendil-works/pi-coding-agent/path-utils") = await import(
     join(
       dirname(binary),
@@ -320,8 +322,13 @@ export default async function (pi: ExtensionAPI) {
         const raw = typeof input.path === "string" ? input.path : ctx.cwd
         const path =
           event.toolName === "read"
-            ? await paths.resolveReadPathAsync(raw, ctx.cwd)
+            ? paths.resolveReadPath(raw, ctx.cwd)
             : paths.resolveToCwd(raw, ctx.cwd)
+        if (role === "assistant") {
+          const checked = { ...input, path }
+          protectCredentials(join(shared, "policy.json"), event.toolName, checked, ctx.cwd)
+          input.path = checked.path
+        }
         if (
           owned &&
           ["edit", "write"].includes(event.toolName) &&

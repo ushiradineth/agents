@@ -127,6 +127,196 @@
           "action": "shell",
           "resource": "opencode-assistant actual schedules list*",
           "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/.*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/tool-output",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/tool-output/*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/shell",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/.local/share/opencode/shell/*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library/CloudStorage",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library/CloudStorage/*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library/Mobile Documents",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "~/Library/Mobile Documents/*",
+          "effect": "allow"
+        },
+        {
+          "action": "read",
+          "resource": "/run/agenix",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/run/agenix/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/run/agenix.d",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/run/agenix.d/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/private/var/run/agenix.d",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/private/var/run/agenix.d/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/.vol",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "/.vol/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/tool-output",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/tool-output/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/shell",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/.local/share/opencode/shell/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/CloudStorage",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/CloudStorage/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/Mobile Documents",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "~/Library/Mobile Documents/*",
+          "effect": "allow"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/run/agenix",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/run/agenix/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/run/agenix.d",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/run/agenix.d/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/private/var/run/agenix.d",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/private/var/run/agenix.d/*",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/.vol",
+          "effect": "deny"
+        },
+        {
+          "action": "external_directory",
+          "resource": "/.vol/*",
+          "effect": "deny"
         }
       ]
     },
