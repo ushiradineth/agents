@@ -42,7 +42,7 @@ def approve(action):
         raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
         if len(raw) > 262144:
             raise ValueError()
-        reply = execute([config.APPROVER], stdin=raw, timeout=300, limit=128, reject_stderr=True)
+        reply = execute([config.APPROVER], stdin=raw, timeout=300, limit=128, discard_stderr=True)
         expected = b"approved " + hashlib.sha256(raw).hexdigest().encode() + b"\n"
         approved = bool(re.fullmatch(rb"approved [0-9a-f]{64}\n", reply)) and hmac.compare_digest(reply, expected)
     except Exception:

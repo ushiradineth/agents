@@ -15,11 +15,13 @@ GWS = "@gwscli@"
 ACTUAL = "@assistant@"
 APPROVER = "@approver@"
 PDFTEXT = "@pdftotext@"
+PDFINFO = "@pdfinfo@"
 PDFPNG = "@pdftoppm@"
 OCR = "@tesseract@"
 CERT = "@certificate@"
 MAX_MESSAGE = 65536
 MAX_RESULT = 262144
+MAX_MAIL_RAW = 4 * 1024 * 1024
 MAX_FILE = 25 * 1024 * 1024
 DIRECTORY = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
 DATALESS = getattr(stat, "SF_DATALESS", 0x40000000)
@@ -29,11 +31,15 @@ class Refused(ValueError):
     pass
 
 
+class InvalidInput(Refused):
+    pass
+
+
 def text(value, maximum=1024):
     if (type(value) is not str or not value.strip() or len(value) > maximum
             or value.startswith(("@", "-")) or ".." in value.split("/")
             or any(unicodedata.category(c).startswith("C") or c in "\u2028\u2029" for c in value)):
-        raise Refused("invalid input")
+        raise InvalidInput("invalid input")
     return value
 
 
@@ -56,7 +62,7 @@ def parts(path):
     text(path, 4096)
     result = path.split("/")
     if any(not p or p in (".", "..") or p.startswith(".") for p in result):
-        raise Refused("invalid path")
+        raise InvalidInput("invalid path")
     return result
 
 

@@ -8,11 +8,14 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
+from datetime import date
 
 import config
 from config import Refused, text
 
 TIMEOUT = 25
+MONTH_PATTERN = r"[0-9]{4}-(?:0[1-9]|1[0-2])"
+UUID_PATTERN = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 FLAGS = {
     "query": (str, 1024), "pageSize": (int, 50), "pageToken": (str, 2048),
     "messageId": (str, 256), "threadId": (str, 256), "calendarId": (str, 256),
@@ -25,7 +28,11 @@ FLAGS = {
 IDS = {"messageId", "threadId", "eventId", "fileId", "account"}
 
 
-def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, reject_stderr=False):
+class OutputLimit(Refused):
+    pass
+
+
+def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, discard_stderr=False):
     if not os.path.isabs(argv[0]):
         raise Refused("program unavailable")
     with tempfile.TemporaryDirectory(prefix="life-") as scratch, tempfile.TemporaryFile() as source:
@@ -52,11 +59,11 @@ def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, rejec
                         if not chunk:
                             selector.unregister(key.fileobj)
                             continue
+                        if discard_stderr and key.fileobj is process.stderr:
+                            continue
                         size += len(chunk)
                         if size > limit:
-                            raise Refused("program output limit")
-                        if reject_stderr and key.fileobj is process.stderr:
-                            raise Refused("program failed")
+                            raise OutputLimit("program output limit")
                         if key.fileobj is process.stdout:
                             output.extend(chunk)
                 try:
@@ -76,10 +83,30 @@ def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, rejec
             process.stderr.close()
 
 
-def run(program, fixed_args, values):
+def run(program, fixed_args, values, *, positional=None, output_limit=config.MAX_RESULT):
     if program not in (config.GWS, config.ACTUAL):
         raise Refused("program unavailable")
     arguments = [program, *fixed_args]
+    if positional is not None:
+        prefix = ("actual", "--cache-ttl=86400", "--format=json")
+        command = tuple(fixed_args)
+        if program != config.ACTUAL:
+            raise Refused("invalid positional argument")
+        if command == (*prefix, "budgets", "month"):
+            text(positional, 7)
+            if not re.fullmatch(MONTH_PATTERN, positional):
+                raise Refused("invalid month")
+            try:
+                date(int(positional[:4]), int(positional[5:]), 1)
+            except ValueError:
+                raise Refused("invalid month") from None
+        elif command == (*prefix, "accounts", "balance"):
+            text(positional, 36)
+            if not re.fullmatch(UUID_PATTERN, positional):
+                raise Refused("invalid account UUID")
+        else:
+            raise Refused("invalid positional argument")
+        arguments.append(positional)
     for flag, value in values.items():
         if flag not in FLAGS:
             raise Refused("invalid flag")
@@ -93,4 +120,4 @@ def run(program, fixed_args, values):
         elif not (0 if flag == "offset" else 1) <= value <= maximum:
             raise Refused("invalid input")
         arguments.append(f"--{flag}={value}")
-    return execute(arguments).decode("utf-8")
+    return execute(arguments, limit=output_limit).decode("utf-8")

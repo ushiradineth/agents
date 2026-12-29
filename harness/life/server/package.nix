@@ -27,6 +27,7 @@ in
         --replace-fail '@assistant@' '${assistantPackage}/bin/opencode-assistant' \
         --replace-fail '@approver@' '${approvalPackage}/bin/life-approve' \
         --replace-fail '@pdftotext@' '${poppler-utils}/bin/pdftotext' \
+        --replace-fail '@pdfinfo@' '${poppler-utils}/bin/pdfinfo' \
         --replace-fail '@pdftoppm@' '${poppler-utils}/bin/pdftoppm' \
         --replace-fail '@tesseract@' '${ocr}/bin/tesseract' \
         --replace-fail '@certificate@' '${cacert}/etc/ssl/certs/ca-bundle.crt'
