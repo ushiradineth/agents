@@ -13,7 +13,7 @@
 }: let
   source = lib.fileset.toSource {
     root = ./.;
-    fileset = lib.fileset.unions [./main.py ./config.py ./run.py ./reads.py ./approve.py];
+    fileset = lib.fileset.unions [./main.py ./config.py ./run.py ./reads.py ./approve.py ./widget.py];
   };
   ocr = tesseract.override {enableLanguages = ["eng"];};
 in
