@@ -7,7 +7,6 @@ import signal
 import time
 import unicodedata
 from datetime import date, datetime, time as midnight, timedelta
-from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -15,6 +14,12 @@ import config
 from run import ProgramFailed, run
 
 ERRORS = ("off", "login", "offline", "failed")
+NO_NETWORK = ("no such host", "i/o timeout", "connection refused", "network is unreachable",
+              "no route to host")
+
+
+class Timeout(BaseException):
+    """Not an Exception, so skipping a bad event cannot swallow the alarm."""
 
 
 def local_zone():
@@ -33,37 +38,11 @@ def day_bounds(now, zone):
             datetime.combine(today + timedelta(days=1), midnight(), zone))
 
 
-class PlainText(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.output, self.hidden = [], 0
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style"):
-            self.hidden += 1
-        if tag in ("br", "p", "div", "li") and not self.hidden:
-            self.output.append(" ")
-
-    def handle_endtag(self, tag):
-        if tag in ("script", "style"):
-            self.hidden = max(0, self.hidden - 1)
-        if tag in ("p", "div", "li") and not self.hidden:
-            self.output.append(" ")
-
-    def handle_data(self, value):
-        if not self.hidden:
-            self.output.append(value)
-
-
 def plain(value):
     if value is None:
         return ""
     if type(value) is not str:
         raise config.Refused("invalid event text")
-    parser = PlainText()
-    parser.feed(value)
-    parser.close()
-    value = "".join(parser.output)
     value = re.sub(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-?]*[ -/]*[@-~]", "", value)
     value = "".join(" " if c.isspace() else c for c in value
                     if not unicodedata.category(c).startswith("C") or c.isspace())
@@ -97,7 +76,7 @@ def item(event, at, until, zone):
     end = None
     if event.get("end") is not None:
         end, end_all_day = event_time(event["end"], zone)
-        if end_all_day != all_day or end <= start:
+        if end_all_day != all_day or end < start:
             raise config.Refused("invalid event range")
     if start >= until or (end is not None and end <= at) or (end is None and start < at):
         return None
@@ -120,7 +99,10 @@ def today(settings, at, now, zone, deadline):
         if type(page) is not dict or type(page.get("events", [])) is not list:
             raise config.Refused("invalid calendar response")
         for event in page.get("events", []):
-            entry = item(event, at, milliseconds(end), zone)
+            try:
+                entry = item(event, at, milliseconds(end), zone)
+            except Exception:
+                continue
             if entry is not None:
                 items.append(entry)
         items.sort(key=lambda e: (not e["allDay"], e["when"]))
@@ -158,14 +140,13 @@ def program_error(failure):
     if ("failed to obtain token source: no valid cached token found." in message
             or calendar_failure and "JSON-RPC error 401:" in message):
         return "login"
-    if (calendar_failure
-            and "dial tcp " in message and "connect: connection refused" in message):
+    if calendar_failure and "dial tcp" in message and any(e in message for e in NO_NETWORK):
         return "offline"
     return "failed"
 
 
 def timeout(*_):
-    raise config.Refused("widget timeout")
+    raise Timeout
 
 
 def main(arguments, started):
@@ -198,13 +179,13 @@ def main(arguments, started):
                 result = today(settings, at, datetime.fromtimestamp(at / 1000, zone), zone, started + 8)
     except ProgramFailed as failure:
         result = {"at": at, "error": program_error(failure)}
-    except (Exception, KeyboardInterrupt):
+    except (Exception, KeyboardInterrupt, Timeout):
         result = {"at": at, "error": "failed"}
     finally:
         try:
             if audit is not None:
                 audit.write("widget_today", result.get("error", "ok"))
-        except (Exception, KeyboardInterrupt):
+        except (Exception, KeyboardInterrupt, Timeout):
             result = {"at": at, "error": "failed"}
         finally:
             signal.setitimer(signal.ITIMER_REAL, 0)
