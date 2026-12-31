@@ -42,8 +42,8 @@ this repo.
 search/read, calendar read, Drive search/read, local file list/read and optional budget read. It
 cannot send, draft, change, delete, pay, share, browse or read mail attachments. PDF scans use
 English OCR and can have errors; cloud-only files need downloading. Reading a budget can let Actual
-post entries the owner already scheduled there. Everything read goes to Anthropic. Other programs
-running as the same macOS user remain outside these limits.
+post entries the owner already scheduled there. Content read in that session goes to Anthropic.
+Other programs running as the same macOS user remain outside these limits.
 
 Enable `programs.jiyu.life.enable = true`. It defaults to false and installs only `life`. Set
 `programs.jiyu.life.gwscliPath` to the absolute installed executable path: nix-config currently
@@ -58,7 +58,13 @@ package is needed.
 - `life login` runs Claude's own sign-in in the separate life config folder.
 - `life check` checks sign-in, private configuration, folder reachability and the launch contract,
   without opening mail or files or calling a model.
-- `life` starts; `life --continue` resumes with the same protections. No other arguments work.
+- `life` starts; `life --continue` resumes with the same protections.
+
+`life widget today` prints one JSON line with up to five remaining calendar events today, including
+all-day events and events under way. It uses no model and sends nothing to Anthropic.
+`life widget today|money --sample` shows made-up data; `--sample=off|login|offline|failed` shows a
+sample error. Money is not connected yet: `life widget money` returns `off`. Other arguments are
+refused.
 
 Use `life` as the terminal's own command. From an existing shell, use `exec life` (or
 `exec life --continue`) so suspending Claude cannot return to that shell.

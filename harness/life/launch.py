@@ -6,7 +6,10 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
+
+STARTED = time.monotonic()
 
 CLAUDE_VERSION = "2.1.358"
 BUILTIN_PLUGINS = ("agents-md", "telemetry", "privacy", "plugin-authoring", "flag-gate", "flag", "verbs")
@@ -166,6 +169,9 @@ def setup(home):
 def main():
     os.umask(0o077)
     arguments = sys.argv[1:]
+    if arguments[:1] == ["widget"]:
+        import widget
+        sys.exit(widget.main(arguments[1:], STARTED))
     if arguments not in ([], ["--continue"], ["login"], ["setup"], ["check"]):
         refuse("Use life, life --continue, life login, life setup or life check.")
     home = Path.home()

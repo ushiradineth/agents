@@ -66,12 +66,17 @@ def parts(path):
     return result
 
 
-def absolute_directory(path, create=False):
+def directory_parts(path):
     if not path.startswith("/") or any(p in ("", ".", "..") for p in path[1:].split("/")):
         raise Refused("invalid directory")
+    return path[1:].split("/")
+
+
+def absolute_directory(path, create=False):
+    components = directory_parts(path)
     fd = os.open("/", DIRECTORY)
     try:
-        for component in path[1:].split("/"):
+        for component in components:
             if create:
                 try:
                     os.mkdir(component, 0o700, dir_fd=fd)
@@ -145,7 +150,7 @@ class Folder:
 
 
 class Config:
-    def __init__(self):
+    def __init__(self, *, open_folders=True):
         self.home = str(Path.home())
         parent = absolute_directory(self.home + "/.config/life")
         try:
@@ -154,6 +159,8 @@ class Config:
             os.close(parent)
         with os.fdopen(fd, "rb") as source:
             private(source.fileno())
+            if stat.S_IMODE(os.fstat(source.fileno()).st_mode) != 0o600:
+                raise Refused("private storage unavailable")
             raw = source.read(MAX_MESSAGE + 1)
         if len(raw) > MAX_MESSAGE:
             raise Refused("invalid configuration")
@@ -171,7 +178,9 @@ class Config:
             name = text(folder["name"], 80)
             if name in self.folders:
                 raise Refused("duplicate folder")
-            self.folders[name] = Folder(folder["path"])
+            path = text(folder["path"], 4096)
+            directory_parts(path)
+            self.folders[name] = Folder(path) if open_folders else path
 
 
 class Audit:

@@ -18,7 +18,7 @@ TIMEOUT = 25
 MONTH_PATTERN = r"[0-9]{4}-(?:0[1-9]|1[0-2])"
 UUID_PATTERN = r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}"
 FLAGS = {
-    "query": (str, 1024), "pageSize": (int, 50), "pageToken": (str, 2048),
+    "orderBy": (str, 16), "query": (str, 1024), "pageSize": (int, 50), "pageToken": (str, 2048),
     "messageId": (str, 256), "threadId": (str, 256), "calendarId": (str, 256),
     "eventId": (str, 256), "fileId": (str, 256), "fullText": (str, 1024),
     "startTime": (str, 40), "endTime": (str, 40), "timeZone": (str, 80),
@@ -31,6 +31,12 @@ IDS = {"messageId", "threadId", "eventId", "fileId", "account"}
 
 class OutputLimit(Refused):
     pass
+
+
+class ProgramFailed(Refused):
+    def __init__(self, stderr):
+        super().__init__("program failed")
+        self.stderr = stderr
 
 
 def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, discard_stderr=False):
@@ -47,7 +53,7 @@ def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, disca
                                    env=env, start_new_session=True, close_fds=True)
         try:
             deadline = time.monotonic() + timeout
-            output, size = bytearray(), 0
+            output, errors, size = bytearray(), bytearray(), 0
             with selectors.DefaultSelector() as selector:
                 for stream in (process.stdout, process.stderr):
                     selector.register(stream, selectors.EVENT_READ)
@@ -67,12 +73,14 @@ def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, disca
                             raise OutputLimit("program output limit")
                         if key.fileobj is process.stdout:
                             output.extend(chunk)
+                        else:
+                            errors.extend(chunk)
                 try:
                     code = process.wait(timeout=max(0.001, deadline - time.monotonic()))
                 except subprocess.TimeoutExpired:
                     raise Refused("program timeout") from None
             if code != 0:
-                raise Refused("program failed")
+                raise ProgramFailed(bytes(errors))
             return bytes(output)
         finally:
             # macOS can report EPERM for a zombie-only group; cleanup must preserve the original outcome.
@@ -86,7 +94,7 @@ def execute(argv, *, timeout=TIMEOUT, limit=config.MAX_RESULT, stdin=None, disca
                 process.stderr.close()
 
 
-def run(program, fixed_args, values, *, positional=None, output_limit=config.MAX_RESULT):
+def run(program, fixed_args, values, *, positional=None, output_limit=config.MAX_RESULT, timeout=TIMEOUT):
     if program not in (config.GWS, config.ACTUAL):
         raise Refused("program unavailable")
     arguments = [program, *fixed_args]
@@ -123,4 +131,4 @@ def run(program, fixed_args, values, *, positional=None, output_limit=config.MAX
         elif not (0 if flag == "offset" else 1) <= value <= maximum:
             raise Refused("invalid input")
         arguments.append(f"--{flag}={value}")
-    return execute(arguments, limit=output_limit).decode("utf-8")
+    return execute(arguments, limit=output_limit, timeout=timeout).decode("utf-8")
